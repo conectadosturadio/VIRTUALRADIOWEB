@@ -114,18 +114,20 @@
         .btn-primary:hover { background: var(--accent-hover); transform: translateY(-2px); }
 
         /* --- SLIDER --- */
-        .slider-section { padding: 36px 0 20px; position: relative; z-index: 1; width: 100%; overflow: hidden; }
+        .slider-section {
+            padding: 36px 0 20px; position: relative; z-index: 1; width: 100%;
+            overflow-x: auto; overflow-y: hidden;
+            cursor: grab;
+            scrollbar-width: none; -ms-overflow-style: none;
+            -webkit-overflow-scrolling: touch;
+        }
+        .slider-section::-webkit-scrollbar { display: none; }
+        .slider-section.dragging { cursor: grabbing; scroll-snap-type: none; }
         .slider-track {
             display: flex; gap: 16px; padding: 6px 0 20px;
             width: max-content;
-            animation: sliderMarquee 32s linear infinite;
         }
-        .slider-track:hover { animation-play-state: paused; }
-
-        @keyframes sliderMarquee {
-            from { transform: translateX(0); }
-            to { transform: translateX(-50%); }
-        }
+        .slider-section.dragging .slide-card { pointer-events: none; }
 
         .slide-card {
             width: 210px; height: 290px; background: var(--bg-card-solid);
@@ -223,32 +225,33 @@
 
         /* --- PAGOS (franja destacada arriba) --- */
         .payments-top {
-            background: linear-gradient(90deg, rgba(255,94,45,0.14), rgba(255,94,45,0.05));
-            border-bottom: 1px solid rgba(255, 94, 45, 0.35);
-            padding: 14px 5%; display: flex; align-items: center; justify-content: center;
-            gap: 22px; flex-wrap: wrap; position: relative; z-index: 999; text-align: center;
+            background: rgba(255,94,45,0.06);
+            border-bottom: 1px solid rgba(255, 94, 45, 0.2);
+            padding: 8px 5%; display: flex; align-items: center; justify-content: center;
+            gap: 12px; flex-wrap: wrap; position: relative; z-index: 999; text-align: center;
         }
-        .payments-top-label { font-size: 0.82rem; color: var(--text-main); font-weight: 600; }
-        .payments-top-label i { color: var(--accent); margin-right: 4px; }
-        .payments-top-icons { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+        .payments-top-label { font-size: 0.72rem; color: var(--text-muted); font-weight: 500; }
+        .payments-top-icons { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
         .pay-chip {
-            display: inline-flex; align-items: center; gap: 8px;
-            background: var(--bg-card-solid); border: 1px solid rgba(255,94,45,0.4);
-            color: var(--text-main); padding: 7px 16px; border-radius: 20px;
-            font-size: 0.8rem; font-weight: 600;
+            display: inline-flex; align-items: center; gap: 5px;
+            background: transparent; border: 1px solid rgba(255,94,45,0.25);
+            color: var(--text-muted); padding: 3px 10px; border-radius: 20px;
+            font-size: 0.68rem; font-weight: 500;
         }
-        .pay-chip i { color: var(--accent); font-size: 1rem; animation: payPulse 1.8s ease-in-out infinite; }
-        .pay-chip:nth-child(2) i { animation-delay: 0.2s; }
-        .pay-chip:nth-child(3) i { animation-delay: 0.4s; }
+        .pay-chip i { color: var(--accent); font-size: 0.75rem; animation: payPulse 2.4s ease-in-out infinite; }
+        .pay-chip:nth-child(2) i { animation-delay: 0.25s; }
+        .pay-chip:nth-child(3) i { animation-delay: 0.5s; }
 
         @keyframes payPulse {
-            0%, 100% { transform: scale(1); filter: drop-shadow(0 0 0 rgba(255,94,45,0)); }
-            50% { transform: scale(1.25); filter: drop-shadow(0 0 6px rgba(255,94,45,0.9)); }
+            0%, 100% { opacity: 0.75; }
+            50% { opacity: 1; filter: drop-shadow(0 0 3px rgba(255,94,45,0.6)); }
         }
 
         @media (max-width: 640px) {
-            .payments-top { flex-direction: column; gap: 10px; padding: 12px 5%; }
-            .payments-top-label { font-size: 0.76rem; }
+            .payments-top { flex-direction: column; gap: 6px; padding: 7px 5%; }
+            .payments-top-label { font-size: 0.65rem; }
+            .pay-chip { font-size: 0.62rem; padding: 2px 8px; }
+            .pay-chip i { font-size: 0.68rem; }
         }
 
         /* --- FOOTER LEGAL / CONTACTO --- */
@@ -303,7 +306,6 @@
 
         @media (prefers-reduced-motion: reduce) {
             .hero-logo-container, .eq-bar, .pay-chip i { animation: none; }
-            .slider-track { animation: none; overflow-x: auto; }
         }
 
         /* Responsive */
@@ -337,7 +339,7 @@
 
     <!-- MÉTODOS DE PAGO (destacado arriba) -->
     <div class="payments-top">
-        <span class="payments-top-label"><i class="fas fa-circle-info"></i> Servicio profesional pago — métodos de pago aceptados:</span>
+        <span class="payments-top-label">Métodos de pago aceptados:</span>
         <div class="payments-top-icons">
             <span class="pay-chip"><i class="fab fa-paypal"></i> PayPal</span>
             <span class="pay-chip"><i class="fas fa-money-bill-transfer"></i> Western Union</span>
@@ -629,6 +631,80 @@
         // --- SLIDER: duplica las tarjetas para que el loop automático sea continuo, sin salto ---
         const sliderTrack = document.getElementById('sliderTrack');
         sliderTrack.innerHTML += sliderTrack.innerHTML;
+
+        // --- SLIDER: autoscroll sutil que se pausa cuando el usuario interactúa ---
+        const sliderSection = document.querySelector('.slider-section');
+        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        const AUTO_SCROLL_SPEED = 0.45; // px por frame, movimiento sutil
+        const RESUME_DELAY = 2500; // ms de espera tras soltar antes de retomar el auto-movimiento
+
+        let autoScrollPaused = prefersReducedMotion;
+        let resumeTimeout = null;
+        let isDragging = false;
+        let dragStartX = 0;
+        let dragStartScrollLeft = 0;
+        let dragMoved = false;
+
+        function pauseAutoScroll() {
+            autoScrollPaused = true;
+            if (resumeTimeout) clearTimeout(resumeTimeout);
+        }
+        function scheduleResume() {
+            if (prefersReducedMotion) return;
+            if (resumeTimeout) clearTimeout(resumeTimeout);
+            resumeTimeout = setTimeout(() => { autoScrollPaused = false; }, RESUME_DELAY);
+        }
+
+        function autoScrollStep() {
+            if (!autoScrollPaused && !isDragging) {
+                const half = sliderTrack.scrollWidth / 2;
+                sliderSection.scrollLeft += AUTO_SCROLL_SPEED;
+                if (sliderSection.scrollLeft >= half) {
+                    sliderSection.scrollLeft -= half;
+                }
+            }
+            requestAnimationFrame(autoScrollStep);
+        }
+        requestAnimationFrame(autoScrollStep);
+
+        // Arrastre con mouse (desktop)
+        sliderSection.addEventListener('mousedown', (e) => {
+            isDragging = true;
+            dragMoved = false;
+            sliderSection.classList.add('dragging');
+            pauseAutoScroll();
+            dragStartX = e.pageX;
+            dragStartScrollLeft = sliderSection.scrollLeft;
+        });
+        window.addEventListener('mousemove', (e) => {
+            if (!isDragging) return;
+            e.preventDefault();
+            const delta = e.pageX - dragStartX;
+            if (Math.abs(delta) > 3) dragMoved = true;
+            sliderSection.scrollLeft = dragStartScrollLeft - delta;
+        });
+        window.addEventListener('mouseup', () => {
+            if (!isDragging) return;
+            isDragging = false;
+            sliderSection.classList.remove('dragging');
+            scheduleResume();
+        });
+
+        // Evita que un arrastre se interprete como click en la tarjeta
+        sliderSection.addEventListener('click', (e) => {
+            if (dragMoved) { e.preventDefault(); e.stopPropagation(); }
+        }, true);
+
+        // Touch (móvil): el scroll nativo ya permite deslizar; solo pausamos/retomamos el auto-movimiento
+        sliderSection.addEventListener('touchstart', pauseAutoScroll, { passive: true });
+        sliderSection.addEventListener('touchend', scheduleResume, { passive: true });
+
+        // Rueda / trackpad horizontal
+        sliderSection.addEventListener('wheel', () => {
+            pauseAutoScroll();
+            scheduleResume();
+        }, { passive: true });
 
         // --- ACORDEÓN DE PORTAFOLIO ---
         function toggleP(header) {
