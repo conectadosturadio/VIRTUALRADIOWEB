@@ -72,13 +72,13 @@
 
         /* --- HERO --- */
         .hero {
-            min-height: 88vh; display: flex; flex-direction: column;
+            min-height: 62vh; display: flex; flex-direction: column;
             justify-content: center; align-items: center; text-align: center;
-            padding: 40px 20px; position: relative; z-index: 1; width: 100%;
+            padding: 60px 20px 30px; position: relative; z-index: 1; width: 100%;
         }
 
         .hero-logo-container {
-            width: 150px; height: 150px; margin-bottom: 36px;
+            width: 120px; height: 120px; margin-bottom: 26px;
             animation: floatLogo 5s ease-in-out infinite;
         }
         .hero-logo-container img { width: 100%; height: 100%; object-fit: contain; }
@@ -101,8 +101,8 @@
             color: var(--accent);
         }
         .hero p {
-            font-size: 1.08rem; color: var(--text-muted);
-            max-width: 540px; margin-bottom: 38px;
+            font-size: 1.04rem; color: var(--text-muted);
+            max-width: 520px; margin-bottom: 26px;
         }
 
         .btn-primary {
@@ -114,38 +114,39 @@
         .btn-primary:hover { background: var(--accent-hover); transform: translateY(-2px); }
 
         /* --- SLIDER --- */
-        .slider-section { padding: 70px 0 40px; position: relative; z-index: 1; width: 100%; }
+        .slider-section { padding: 36px 0 20px; position: relative; z-index: 1; width: 100%; }
         .slider-track {
-            display: flex; gap: 24px; padding: 10px 5% 20px;
-            overflow-x: auto; scroll-snap-type: x mandatory;
+            display: flex; gap: 16px; padding: 6px 5% 20px;
+            overflow-x: auto; scroll-snap-type: x proximity;
+            scroll-padding-left: 5%;
             -webkit-overflow-scrolling: touch; scrollbar-width: none; width: 100%;
         }
         .slider-track::-webkit-scrollbar { display: none; }
 
         .slide-card {
-            min-width: 280px; height: 360px; background: var(--bg-card-solid);
-            border-radius: 12px; overflow: hidden; position: relative;
-            scroll-snap-align: start; transition: transform 0.3s ease, border-color 0.3s ease;
+            min-width: 190px; width: 190px; height: 240px; background: var(--bg-card-solid);
+            border-radius: 10px; overflow: hidden; position: relative;
+            scroll-snap-align: start; transition: transform 0.25s ease, border-color 0.25s ease;
             border: 1px solid var(--line); cursor: pointer; flex-shrink: 0;
         }
-        .slide-card:hover { transform: translateY(-6px); border-color: var(--accent); }
+        .slide-card:hover { transform: translateY(-4px); border-color: var(--accent); }
 
-        .slide-img { width: 100%; height: 100%; object-fit: cover; opacity: 0.65; transition: opacity 0.3s, transform 0.4s; }
-        .slide-card:hover .slide-img { opacity: 0.95; transform: scale(1.04); }
+        .slide-img { width: 100%; height: 100%; object-fit: cover; opacity: 0.7; transition: opacity 0.25s, transform 0.35s; }
+        .slide-card:hover .slide-img { opacity: 1; transform: scale(1.03); }
 
         .slide-info {
             position: absolute; bottom: 0; left: 0; width: 100%;
-            background: linear-gradient(to top, rgba(10,11,14,0.96), transparent);
-            padding: 26px 20px 18px;
+            background: linear-gradient(to top, rgba(10,11,14,0.96), transparent 75%);
+            padding: 30px 14px 12px;
         }
-        .slide-info h3 { font-family: var(--font-display); font-size: 1.05rem; margin-bottom: 4px; color: var(--text-main); font-weight: 600; }
-        .slide-info p { font-size: 0.82rem; color: var(--accent); font-weight: 500; }
+        .slide-info h3 { font-family: var(--font-display); font-size: 0.88rem; margin-bottom: 2px; color: var(--text-main); font-weight: 600; }
+        .slide-info p { font-size: 0.72rem; color: var(--accent); font-weight: 500; }
 
         /* --- TÍTULOS DE SECCIÓN --- */
         .section-title {
             font-family: var(--font-display);
             text-align: center; font-size: 1.9rem; font-weight: 600;
-            margin: 90px 0 44px; position: relative; z-index: 1; width: 100%;
+            margin: 56px 0 32px; position: relative; z-index: 1; width: 100%;
         }
         .section-title span { color: var(--text-main); }
 
@@ -192,11 +193,14 @@
 
         /* --- FORMULARIO --- */
         .subscribe-area {
-            padding: 100px 20px 60px; text-align: center; margin-top: 70px;
+            padding: 56px 20px 40px; text-align: center; margin-top: 40px;
             border-top: 1px solid var(--line);
             position: relative; z-index: 1; width: 100%;
         }
-        .subscribe-area > p { color: var(--text-muted); margin-bottom: 30px; }
+        .subscribe-area > p { color: var(--text-muted); margin-bottom: 24px; }
+        .form-msg { margin-top: 16px; font-size: 0.88rem; }
+        .form-msg.ok { color: #4ade80; }
+        .form-msg.err { color: #f87171; }
         .form-container {
             max-width: 460px; margin: 0 auto; display: flex; gap: 10px; width: 100%;
         }
@@ -251,10 +255,10 @@
 
         /* --- WHATSAPP --- */
         .wa-float {
-            position: fixed; bottom: 104px; right: 24px; background: #25d366;
-            color: white; width: 56px; height: 56px; border-radius: 50%;
+            position: fixed; bottom: 96px; right: 20px; background: #25d366;
+            color: white; width: 42px; height: 42px; border-radius: 50%;
             display: flex; justify-content: center; align-items: center;
-            font-size: 28px; box-shadow: 0 4px 20px rgba(0,0,0,0.5); z-index: 1001;
+            font-size: 20px; box-shadow: 0 3px 14px rgba(0,0,0,0.45); z-index: 1001;
             transition: transform 0.25s; text-decoration: none;
         }
         .wa-float:hover { transform: scale(1.08); }
@@ -328,6 +332,18 @@
                 <img src="https://images.unsplash.com/photo-1611162617474-5b21e879e113?w=600&auto=format&fit=crop&q=60" class="slide-img" alt="Social Media">
                 <div class="slide-info"><h3>Social media</h3><p>Contenido para redes</p></div>
             </div>
+            <div class="slide-card">
+                <img src="https://images.unsplash.com/photo-1626785774524-42d95ed35fac?w=600&auto=format&fit=crop&q=60" class="slide-img" alt="Diseño de Logos">
+                <div class="slide-info"><h3>Diseño de logos</h3><p>Identidad de marca</p></div>
+            </div>
+            <div class="slide-card">
+                <img src="https://images.unsplash.com/photo-1626544827763-d516dce335e2?w=600&auto=format&fit=crop&q=60" class="slide-img" alt="Flyers Promocionales">
+                <div class="slide-info"><h3>Flyers promocionales</h3><p>Arte para eventos</p></div>
+            </div>
+            <div class="slide-card">
+                <img src="https://images.unsplash.com/photo-1616469829581-73993eb86b02?w=600&auto=format&fit=crop&q=60" class="slide-img" alt="Animación 3D">
+                <div class="slide-info"><h3>Animación 3D</h3><p>Renders y modelado</p></div>
+            </div>
         </div>
     </div>
 
@@ -375,10 +391,14 @@
     <section class="subscribe-area" id="contacto">
         <h2 class="section-title" style="margin-top:0;"><span>Únete a la lista VIP</span></h2>
         <p>Recibe ofertas exclusivas directo a tu correo.</p>
-        <form action="https://formspree.io/f/TU_CODIGO_AQUI" method="POST" class="form-container">
+        <form id="subscribeForm" class="form-container">
+            <input type="hidden" name="access_key" value="PEGA_AQUI_TU_ACCESS_KEY_DE_WEB3FORMS">
+            <input type="hidden" name="subject" value="Nuevo suscriptor - Virtual Graphic">
+            <input type="hidden" name="from_name" value="Virtual Graphic Web">
             <input type="email" name="email" placeholder="Tu correo electrónico..." required>
             <button type="submit">Suscribirse</button>
         </form>
+        <p id="formMsg" class="form-msg"></p>
     </section>
 
     <!-- PAGOS -->
@@ -400,7 +420,7 @@
             </div>
         </div>
         <div class="radio-controls">
-            <audio id="radioPlayer" preload="none">
+            <audio id="radioPlayer" preload="auto" muted playsinline>
                 <source src="https://stream.zeno.fm/zmbsdp3q7fqtv" type="audio/mpeg">
             </audio>
             <button class="radio-btn" onclick="toggleRadio()">
@@ -410,7 +430,7 @@
     </div>
 
     <!-- WHATSAPP -->
-    <a href="https://wa.me/123456789?text=Hola%20Virtual%20Graphic" class="wa-float" target="_blank">
+    <a href="https://wa.me/50765489138?text=Hola%20Virtual%20Graphic" class="wa-float" target="_blank">
         <i class="fab fa-whatsapp"></i>
     </a>
 
@@ -507,25 +527,82 @@
             }
         }
 
-        // --- RADIO ---
+        // --- RADIO: arranca muteada apenas carga, se activa el sonido en el primer clic/toque ---
         const player = document.getElementById('radioPlayer');
         const icon = document.getElementById('playIcon');
         const bars = document.querySelectorAll('.eq-bar');
         let isPlaying = false;
+        let soundUnlocked = false;
+
+        function startMuted() {
+            player.muted = true;
+            player.play().then(() => {
+                isPlaying = true;
+                icon.className = 'fas fa-pause';
+                bars.forEach(b => b.style.animationPlayState = 'running');
+            }).catch(() => { /* el navegador bloqueó incluso el autoplay muteado */ });
+        }
+
+        function unlockSound() {
+            if (soundUnlocked) return;
+            soundUnlocked = true;
+            player.muted = false;
+            if (!isPlaying) {
+                player.play().then(() => {
+                    isPlaying = true;
+                    icon.className = 'fas fa-pause';
+                    bars.forEach(b => b.style.animationPlayState = 'running');
+                }).catch(() => {});
+            }
+        }
+        // primer clic/toque en cualquier parte del sitio activa el sonido real
+        ['click', 'touchstart', 'keydown', 'scroll'].forEach(evt => {
+            window.addEventListener(evt, unlockSound, { once: true, passive: true });
+        });
+        window.addEventListener('DOMContentLoaded', startMuted);
+        startMuted();
 
         function toggleRadio() {
+            unlockSound();
             if (isPlaying) {
                 player.pause();
                 icon.className = 'fas fa-play';
                 bars.forEach(b => b.style.animationPlayState = 'paused');
             } else {
-                player.play().catch(e => console.log("Autoplay bloqueado"));
+                player.play().catch(() => {});
                 icon.className = 'fas fa-pause';
                 bars.forEach(b => b.style.animationPlayState = 'running');
             }
             isPlaying = !isPlaying;
         }
         bars.forEach(b => b.style.animationPlayState = 'paused');
+
+        // --- FORMULARIO DE SUSCRIPCIÓN (Web3Forms → gdpanama@gmail.com) ---
+        const subscribeForm = document.getElementById('subscribeForm');
+        const formMsg = document.getElementById('formMsg');
+        subscribeForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            formMsg.textContent = 'Enviando...';
+            formMsg.className = 'form-msg';
+            try {
+                const res = await fetch('https://api.web3forms.com/submit', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+                    body: JSON.stringify(Object.fromEntries(new FormData(subscribeForm)))
+                });
+                const data = await res.json();
+                if (data.success) {
+                    formMsg.textContent = '¡Listo! Te has suscrito correctamente.';
+                    formMsg.className = 'form-msg ok';
+                    subscribeForm.reset();
+                } else {
+                    throw new Error(data.message || 'Error');
+                }
+            } catch (err) {
+                formMsg.textContent = 'No se pudo enviar. Intenta de nuevo en unos minutos.';
+                formMsg.className = 'form-msg err';
+            }
+        });
     </script>
 </body>
 </html>
