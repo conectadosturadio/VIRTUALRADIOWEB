@@ -1,383 +1,502 @@
-<script src="https://code.jquery.com/jquery-3.2.1.min.js"></script>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Virtual Graphic | Multimedia & IA</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- RESET TOTAL PARA BLOGGER (SIN ROMPER ANIMACIONES) --- */
+        * { 
+            margin: 0 !important; 
+            padding: 0 !important; 
+            box-sizing: border-box !important; 
+            font-family: 'Montserrat', sans-serif; 
+            scroll-behavior: smooth; 
+        }
+        
+        html, body {
+            width: 100% !important;
+            max-width: 100vw !important;
+            overflow-x: hidden !important;
+            /* Quitamos el background-color de aquí para no tapar el canvas */
+            color: #ffffff !important;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
 
-<script src="https://extassisnetwork.com/player/Luna/luna.js"></script>
+        :root {
+            --bg-dark: #050505;
+            --bg-card: rgba(18, 18, 18, 0.85); /* Semi-transparente para ver el fondo */
+            --accent: #ff5e00;
+            --text-main: #ffffff;
+            --text-muted: #a0a0a0;
+            --glow: 0 0 30px rgba(255, 94, 0, 0.3);
+        }
 
-<!-- PLAYER -->
-<div id="extassisnetwork-wrap">
+        body { position: relative; padding-bottom: 100px; }
 
-    <!-- GLOW -->
-    <div class="neon-glow"></div>
+        /* --- FONDO ANIMADO DE REDES NEURONALES (AHORA CON COLOR DE FONDO INTEGRADO) --- */
+        #neural-canvas {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1; pointer-events: none; 
+            background-color: var(--bg-dark); /* El color negro va AQUÍ, no en el body */
+        }
 
-    <!-- REPRODUCTOR -->
-    <div id="extassisnetwork"></div>
+        /* --- HEADER FIJO Y CENTRADO --- */
+        header {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 20px 5%; background: rgba(5, 5, 5, 0.85);
+            position: sticky; top: 0; z-index: 1000; backdrop-filter: blur(10px);
+            border-bottom: 1px solid #1a1a1a; width: 100%;
+        }
+        .logo-static { height: 40px; filter: drop-shadow(0 0 5px rgba(255,255,255,0.2)); }
+        nav ul { list-style: none; display: flex; gap: 25px; margin: 0 !important; }
+        nav a { text-decoration: none; color: var(--text-main); font-weight: 600; font-size: 0.8rem; letter-spacing: 1px; transition: 0.3s; text-transform: uppercase; }
+        nav a:hover { color: var(--accent); text-shadow: var(--glow); }
 
-    <!-- CREDITOS -->
-    <div class="vg-credit">
-        Created By: @virtualgraphic.pa
+        /* --- HERO CON LOGO ANIMADO CENTRADO --- */
+        .hero {
+            min-height: 90vh; display: flex; flex-direction: column; justify-content: center; align-items: center;
+            text-align: center; padding: 20px; position: relative; z-index: 1; width: 100%;
+        }
+        
+        .hero-logo-container {
+            width: 180px; height: 180px; margin-bottom: 30px;
+            animation: floatLogo 4s ease-in-out infinite;
+            filter: drop-shadow(0 0 20px rgba(255, 94, 0, 0.4));
+        }
+        .hero-logo-container img { width: 100%; height: 100%; object-fit: contain; }
+        
+        @keyframes floatLogo {
+            0%, 100% { transform: scale(1) translateY(0); filter: drop-shadow(0 0 20px rgba(255, 94, 0, 0.4)); }
+            50% { transform: scale(1.08) translateY(-15px); filter: drop-shadow(0 0 40px rgba(255, 94, 0, 0.7)); }
+        }
+
+        .hero h1 { font-size: clamp(2.5rem, 5vw, 4rem); margin-bottom: 20px; text-transform: uppercase; line-height: 1.1; font-weight: 800; }
+        .hero span { color: var(--accent); text-shadow: var(--glow); }
+        .hero p { font-size: 1.1rem; color: var(--text-muted); max-width: 600px; margin-bottom: 40px; line-height: 1.6; }
+        
+        .btn-primary {
+            padding: 18px 50px; background: var(--accent); color: white;
+            font-weight: 800; border-radius: 50px; text-decoration: none;
+            box-shadow: var(--glow); transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            text-transform: uppercase; letter-spacing: 2px; font-size: 0.9rem; border: none; cursor: pointer; display: inline-block;
+        }
+        .btn-primary:hover { transform: translateY(-5px) scale(1.05); box-shadow: 0 0 50px rgba(255, 94, 0, 0.6); background: #ff7b00; }
+
+        /* --- CARRUSEL / SLIDER INTERACTIVO --- */
+        .slider-section { padding: 80px 0; overflow: hidden; position: relative; z-index: 1; width: 100%; }
+        .slider-track {
+            display: flex; gap: 30px; padding: 20px 5%; 
+            overflow-x: auto; scroll-snap-type: x mandatory;
+            -webkit-overflow-scrolling: touch; scrollbar-width: none; width: 100%;
+        }
+        .slider-track::-webkit-scrollbar { display: none; }
+        
+        .slide-card {
+            min-width: 300px; height: 400px; background: var(--bg-card);
+            border-radius: 20px; overflow: hidden; position: relative;
+            scroll-snap-align: center; transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            border: 1px solid #222; cursor: pointer; flex-shrink: 0;
+        }
+        
+        .slide-card:hover {
+            transform: scale(1.1) translateY(-10px);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.8), 0 0 30px rgba(255, 94, 0, 0.2);
+            border-color: var(--accent); z-index: 10;
+        }
+        
+        .slide-img { width: 100%; height: 100%; object-fit: cover; opacity: 0.7; transition: 0.4s; }
+        .slide-card:hover .slide-img { opacity: 1; transform: scale(1.1); }
+        
+        .slide-info {
+            position: absolute; bottom: 0; left: 0; width: 100%;
+            background: linear-gradient(to top, rgba(0,0,0,0.95), transparent);
+            padding: 30px 20px 20px; transform: translateY(20px); transition: 0.4s;
+        }
+        .slide-card:hover .slide-info { transform: translateY(0); }
+        .slide-info h3 { font-size: 1.2rem; margin-bottom: 5px; color: white; }
+        .slide-info p { font-size: 0.85rem; color: var(--accent); font-weight: 600; }
+
+        /* --- SERVICIOS --- */
+        .section-title { text-align: center; font-size: 2rem; margin: 80px 0 50px; text-transform: uppercase; letter-spacing: 3px; position: relative; z-index: 1; width: 100%; }
+        .section-title span { border-bottom: 4px solid var(--accent); padding-bottom: 15px; }
+        .services-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px; padding: 0 5%; max-width: 1200px; margin: 0 auto; position: relative; z-index: 1; width: 100%;
+        }
+        .service-card {
+            background: var(--bg-card); backdrop-filter: blur(5px);
+            padding: 35px 25px; border-radius: 16px;
+            text-align: center; border: 1px solid #222; transition: 0.3s;
+        }
+        .service-card:hover { transform: translateY(-10px); border-color: var(--accent); box-shadow: var(--glow); }
+        .service-card i { font-size: 2.5rem; color: var(--accent); margin-bottom: 20px; }
+        .service-card h3 { margin-bottom: 10px; }
+        .service-card p { color: var(--text-muted); font-size: 0.9rem; }
+
+        /* --- PORTAFOLIO DESPLEGABLE --- */
+        .portfolio-wrap { padding: 0 5%; max-width: 900px; margin: 0 auto; position: relative; z-index: 1; width: 100%; }
+        .portfolio-item {
+            background: var(--bg-card); backdrop-filter: blur(5px);
+            margin-bottom: 15px; border-radius: 12px; overflow: hidden;
+            border: 1px solid #222; transition: 0.3s; width: 100%;
+        }
+        .p-header {
+            padding: 25px 30px; display: flex; justify-content: space-between; align-items: center; cursor: pointer;
+            transition: 0.3s; user-select: none;
+        }
+        .p-header:hover { background: #1a1a1a; }
+        .p-header h3 { font-size: 1.1rem; font-weight: 600; display: flex; align-items: center; gap: 15px; }
+        .p-header h3 i { color: var(--accent); font-size: 0.9rem; transition: 0.3s; }
+        .p-price { color: var(--accent); font-weight: 800; font-size: 1.2rem; }
+        
+        .p-content {
+            max-height: 0; overflow: hidden; transition: max-height 0.5s cubic-bezier(0, 1, 0, 1);
+            background: rgba(10, 10, 10, 0.95);
+        }
+        .p-content.open { max-height: 800px; transition: max-height 0.5s ease-in-out; }
+        .p-inner { padding: 30px; border-top: 1px solid #222; }
+        .p-inner p { color: var(--text-muted); margin-bottom: 20px; line-height: 1.7; }
+        .p-inner img { width: 100%; border-radius: 8px; opacity: 0.85; margin-bottom: 20px; border: 1px solid #222; }
+
+        /* --- FORMULARIO --- */
+        .subscribe-area {
+            background: linear-gradient(180deg, transparent 0%, rgba(15, 8, 4, 0.9) 100%); 
+            padding: 100px 20px; text-align: center; margin-top: 80px; border-top: 1px solid #1a1a1a;
+            position: relative; z-index: 1; width: 100%;
+        }
+        .form-container {
+            max-width: 500px; margin: 40px auto 0; display: flex; gap: 10px; width: 100%;
+        }
+        .form-container input {
+            flex: 1; padding: 18px 25px; border-radius: 50px; border: 1px solid #333; 
+            background: rgba(17, 17, 17, 0.8); color: white; outline: none; transition: 0.3s;
+        }
+        .form-container input:focus { border-color: var(--accent); box-shadow: var(--glow); }
+        .form-container button {
+            padding: 18px 35px; border-radius: 50px; border: none;
+            background: var(--accent); color: white; font-weight: 800; cursor: pointer; transition: 0.3s;
+        }
+        .form-container button:hover { background: #ff7b00; transform: scale(1.05); }
+
+        /* --- PAGOS --- */
+        .payments-strip {
+            display: flex; justify-content: center; gap: 50px; flex-wrap: wrap;
+            padding: 60px 5%; background: rgba(8, 8, 8, 0.9); margin-top: 60px; border-top: 1px solid #1a1a1a;
+            position: relative; z-index: 1; width: 100%;
+        }
+        .pay-method { text-align: center; color: var(--text-muted); transition: 0.3s; }
+        .pay-method:hover { color: var(--text-main); transform: translateY(-5px); }
+        .pay-method i { font-size: 2rem; margin-bottom: 15px; color: var(--text-main); display: block; }
+        .pay-method span { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 2px; }
+
+        /* --- FOOTER RADIO --- */
+        .fixed-radio-bar {
+            position: fixed; bottom: 0; left: 0; width: 100%;
+            background: rgba(10, 10, 10, 0.95); backdrop-filter: blur(20px);
+            border-top: 1px solid rgba(255, 94, 0, 0.2); padding: 15px 5%;
+            display: flex; justify-content: space-between; align-items: center; z-index: 999;
+        }
+        .radio-left { display: flex; align-items: center; gap: 20px; }
+        .radio-label strong { color: var(--text-main); display: block; font-size: 0.95rem; }
+        .radio-label span { color: var(--accent); font-size: 0.75rem; text-transform: uppercase; font-weight: 800; }
+        
+        .eq-bars { display: flex; align-items: flex-end; gap: 4px; height: 25px; }
+        .eq-bar { width: 5px; background: var(--accent); border-radius: 3px; animation: eqBounce 0.8s infinite ease-in-out; }
+        .eq-bar:nth-child(1) { height: 30%; animation-delay: 0s; }
+        .eq-bar:nth-child(2) { height: 60%; animation-delay: 0.1s; }
+        .eq-bar:nth-child(3) { height: 100%; animation-delay: 0.2s; }
+        .eq-bar:nth-child(4) { height: 50%; animation-delay: 0.3s; }
+        .eq-bar:nth-child(5) { height: 80%; animation-delay: 0.4s; }
+
+        .radio-btn {
+            background: transparent; border: 2px solid var(--accent); color: var(--accent);
+            width: 45px; height: 45px; border-radius: 50%; cursor: pointer; transition: 0.3s;
+            display: flex; align-items: center; justify-content: center; font-size: 1.1rem;
+        }
+        .radio-btn:hover { background: var(--accent); color: white; box-shadow: var(--glow); }
+
+        /* --- WHATSAPP --- */
+        .wa-float {
+            position: fixed; bottom: 110px; right: 25px; background: #25d366;
+            color: white; width: 60px; height: 60px; border-radius: 50%;
+            display: flex; justify-content: center; align-items: center;
+            font-size: 32px; box-shadow: 0 4px 25px rgba(0,0,0,0.5); z-index: 1001;
+            transition: 0.3s; text-decoration: none;
+        }
+        .wa-float:hover { transform: scale(1.15) rotate(15deg); box-shadow: 0 6px 30px rgba(37, 211, 102, 0.4); }
+
+        @keyframes eqBounce { 0%, 100% { height: 20%; } 50% { height: 100%; } }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.2rem; }
+            .fixed-radio-bar { flex-direction: row; gap: 15px; padding: 12px 5%; }
+            .radio-label span { display: none; }
+            .form-container { flex-direction: column; }
+            nav ul { gap: 15px; }
+            nav a { font-size: 0.75rem; }
+            .slide-card { min-width: 260px; height: 350px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- CANVAS DE FONDO ANIMADO (AHORA TIENE EL COLOR NEGRO DE FONDO) -->
+    <canvas id="neural-canvas"></canvas>
+
+    <!-- HEADER -->
+    <header>
+        <div class="logo-container">
+            <img src="https://raw.githubusercontent.com/conectadosturadio/LOGO-VIRTUAL-TRANSPARENTE-/refs/heads/main/LOGO%20VIRTUAL%20%20FONDO%20TRANSPARENTE.png" alt="Virtual Graphic Logo" class="logo-static">
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#servicios">Servicios</a></li>
+                <li><a href="#slider">Muestras</a></li>
+                <li><a href="#portafolio">Precios</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- HERO CON LOGO ANIMADO -->
+    <section class="hero">
+        <div class="hero-logo-container">
+            <img src="https://raw.githubusercontent.com/conectadosturadio/LOGO-VIRTUAL-TRANSPARENTE-/refs/heads/main/LOGO%20VIRTUAL%20%20FONDO%20TRANSPARENTE.png" alt="Logo Animado">
+        </div>
+        <h1>Diseño que <span>Impacta</span></h1>
+        <p>Expertos en Animación, Edición de Video, Audio y Gráfica Virtual. Elevamos tu marca al siguiente nivel.</p>
+        <a href="#slider" class="btn-primary">Ver Muestras</a>
+    </section>
+
+    <!-- CARRUSEL / SLIDER INTERACTIVO -->
+    <h2 class="section-title" id="slider"><span>Muestras Destacadas</span></h2>
+    <div class="slider-section">
+        <div class="slider-track">
+            <div class="slide-card">
+                <img src="https://images.unsplash.com/photo-1626785774573-4b799314348d?w=600&auto=format&fit=crop&q=60" class="slide-img" alt="Diseño Gráfico">
+                <div class="slide-info"><h3>Branding Corporativo</h3><p>Diseño de Identidad Visual</p></div>
+            </div>
+            <div class="slide-card">
+                <img src="https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?w=600&auto=format&fit=crop&q=60" class="slide-img" alt="Edición de Video">
+                <div class="slide-info"><h3>Motion Graphics</h3><p>Edición Profesional 4K</p></div>
+            </div>
+            <div class="slide-card">
+                <img src="https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?w=600&auto=format&fit=crop&q=60" class="slide-img" alt="Edición de Audio">
+                <div class="slide-info"><h3>Masterización</h3><p>Producción de Audio Pro</p></div>
+            </div>
+            <div class="slide-card">
+                <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?w=600&auto=format&fit=crop&q=60" class="slide-img" alt="IA y Prompts">
+                <div class="slide-info"><h3>Arte Generativo</h3><p>Prompts & Inteligencia Artificial</p></div>
+            </div>
+            <div class="slide-card">
+                <img src="https://images.unsplash.com/photo-1611162617474-5b21e879e113?w=600&auto=format&fit=crop&q=60" class="slide-img" alt="Social Media">
+                <div class="slide-info"><h3>Social Media</h3><p>Contenido para Redes</p></div>
+            </div>
+        </div>
     </div>
 
-</div>
+    <!-- SERVICIOS -->
+    <h2 class="section-title" id="servicios"><span>Nuestros Servicios</span></h2>
+    <div class="services-grid">
+        <div class="service-card"><i class="fas fa-paint-brush"></i><h3>Diseño Gráfico</h3><p>Logotipos, branding y arte digital de alto impacto.</p></div>
+        <div class="service-card"><i class="fas fa-video"></i><h3>Edición de Video</h3><p>Motion graphics, reels y producción audiovisual.</p></div>
+        <div class="service-card"><i class="fas fa-music"></i><h3>Edición de Audio</h3><p>Mezcla, masterización y efectos de sonido pro.</p></div>
+        <div class="service-card"><i class="fas fa-wand-magic-sparkles"></i><h3>Prompts & IA</h3><p>Generación de contenido innovador con IA.</p></div>
+    </div>
 
-<script>
+    <!-- PORTAFOLIO DESPLEGABLE -->
+    <h2 class="section-title" id="portafolio"><span>Portafolio & Precios</span></h2>
+    <div class="portfolio-wrap">
+        <div class="portfolio-item">
+            <div class="p-header" onclick="toggleP(this)">
+                <h3><i class="fas fa-chevron-right"></i> Pack de Reels para TikTok/Instagram</h3>
+                <span class="p-price">$25.00 USD</span>
+            </div>
+            <div class="p-content">
+                <div class="p-inner">
+                    <p>Incluye 3 videos editados con transiciones modernas, subtítulos dinámicos y música libre de derechos.</p>
+                    <img src="https://images.unsplash.com/photo-1611162616305-c69b3fa7fbe0?w=800&auto=format&fit=crop&q=60" alt="Muestra Reels">
+                    <button class="btn-primary" style="font-size:0.8rem; padding: 12px 30px;">Solicitar este pack</button>
+                </div>
+            </div>
+        </div>
+        <div class="portfolio-item">
+            <div class="p-header" onclick="toggleP(this)">
+                <h3><i class="fas fa-chevron-right"></i> Diseño de Logo Profesional + Manual</h3>
+                <span class="p-price">$50.00 USD</span>
+            </div>
+            <div class="p-content">
+                <div class="p-inner">
+                    <p>3 propuestas iniciales, revisiones ilimitadas y entrega en todos los formatos vectoriales.</p>
+                    <img src="https://images.unsplash.com/photo-1626785774573-4b799314348d?w=800&auto=format&fit=crop&q=60" alt="Muestra Logo">
+                    <button class="btn-primary" style="font-size:0.8rem; padding: 12px 30px;">Solicitar este pack</button>
+                </div>
+            </div>
+        </div>
+    </div>
 
-$("#extassisnetwork").lunaradio({
+    <!-- SUSCRIPCIÓN -->
+    <section class="subscribe-area" id="contacto">
+        <h2 class="section-title" style="margin-top:0;"><span>Únete a la Lista VIP</span></h2>
+        <p style="color:var(--text-muted); margin-bottom:30px;">Recibe ofertas exclusivas directo a tu correo.</p>
+        <form action="https://formspree.io/f/TU_CODIGO_AQUI" method="POST" class="form-container">
+            <input type="email" name="email" placeholder="Tu correo electrónico..." required>
+            <button type="submit">Suscribirse</button>
+        </form>
+    </section>
 
-    streamurl: "https://stream.zeno.fm/zmbsdp3q7fqtv",
+    <!-- PAGOS -->
+    <div class="payments-strip">
+        <div class="pay-method"><i class="fab fa-paypal"></i><span>PayPal</span></div>
+        <div class="pay-method"><i class="fas fa-money-bill-transfer"></i><span>Western Union</span></div>
+        <div class="pay-method"><i class="fas fa-building-columns"></i><span>Transferencia Int.</span></div>
+    </div>
 
-    radioname: "VIRTUAL RADIO PANAMÁ",
+    <!-- FOOTER RADIO -->
+    <div class="fixed-radio-bar">
+        <div class="radio-left">
+            <div class="eq-bars">
+                <div class="eq-bar"></div><div class="eq-bar"></div><div class="eq-bar"></div><div class="eq-bar"></div><div class="eq-bar"></div>
+            </div>
+            <div class="radio-label">
+                <strong>Virtual Graphic Radio</strong>
+                <span>En Vivo 24/7</span>
+            </div>
+        </div>
+        <div class="radio-controls">
+            <audio id="radioPlayer" preload="none">
+                <source src="https://stream.zeno.fm/zmbsdp3q7fqtv" type="audio/mpeg">
+            </audio>
+            <button class="radio-btn" onclick="toggleRadio()">
+                <i class="fas fa-play" id="playIcon"></i>
+            </button>
+        </div>
+    </div>
 
-    coverimage: "https://raw.githubusercontent.com/conectadosturadio/FOTODESTACADA-VIRTUALRADIO/main/VIRTUAL-RADIO-LOGO-1080.png",
+    <!-- WHATSAPP -->
+    <a href="https://wa.me/123456789?text=Hola%20Virtual%20Graphic" class="wa-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
 
-    onlycoverimage: false,
+    <script>
+        // --- FONDO ANIMADO DE REDES NEURONALES ---
+        const canvas = document.getElementById('neural-canvas');
+        const ctx = canvas.getContext('2d');
+        let particlesArray;
 
-    userinterface: "big",
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
 
-    backgroundcolor: "rgba(5,5,5,.78)",
-
-    fontcolor: "#39ff14",
-
-    hightlightcolor: "#ffea00",
-
-    fontname: "Be Vietnam",
-
-    googlefont: "Be Vietnam",
-
-    fontratio: "0.4",
-
-    scroll: "true",
-
-    coverstyle: "animated",
-
-    usevisualizer: "real",
-
-    visualizertype: "6",
-
-    streamtype: "shoutcast2",
-
-    shoutcastpath: "/stream",
-
-    shoutcastid: "1",
-
-    metadatainterval: "5000",
-
-    volume: "100",
-
-    usestreamcorsproxy: "true",
-
-});
-
-</script>
-
-<!-- AUTOPLAY FORZADO -->
-
-<script>
-
-function startRadio(){
-
-    try{
-
-        const audio = document.querySelector("audio");
-
-        const playBtn = document.querySelector(".fa-play");
-
-        if(audio){
-
-            /* AUTOPLAY */
-
-            audio.autoplay = true;
-
-            audio.muted = true;
-
-            audio.volume = 1;
-
-            let promise = audio.play();
-
-            if(promise !== undefined){
-
-                promise.then(()=>{
-
-                    setTimeout(()=>{
-
-                        audio.muted = false;
-
-                    },1200);
-
-                }).catch(()=>{});
-
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 2 + 1;
+                this.speedX = Math.random() * 1 - 0.5;
+                this.speedY = Math.random() * 1 - 0.5;
+                this.color = '#ff5e00';
             }
-
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                if (this.x > canvas.width || this.x < 0) this.speedX *= -1;
+                if (this.y > canvas.height || this.y < 0) this.speedY *= -1;
+            }
+            draw() {
+                ctx.fillStyle = this.color;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
         }
 
-        /* CLICK AUTOMATICO PLAY */
-
-        if(playBtn){
-
-            playBtn.click();
-
+        function initParticles() {
+            particlesArray = [];
+            let numberOfParticles = (canvas.width * canvas.height) / 15000;
+            for (let i = 0; i < numberOfParticles; i++) {
+                particlesArray.push(new Particle());
+            }
         }
 
-    }catch(e){}
-
-}
-
-/* MULTIPLES INTENTOS */
-
-window.addEventListener("load",()=>{
-
-    setTimeout(startRadio,1000);
-
-    setTimeout(startRadio,2500);
-
-    setTimeout(startRadio,4000);
-
-    setTimeout(startRadio,6500);
-
-});
-
-/* ACTIVADORES */
-
-document.addEventListener("click",startRadio);
-
-document.addEventListener("touchstart",startRadio);
-
-document.addEventListener("mousemove",startRadio);
-
-document.addEventListener("scroll",startRadio);
-
-document.addEventListener("keydown",startRadio);
-
-</script>
-
-<style>
-
-/* ───────── RESET ───────── */
-
-*{
-
-    box-sizing:border-box;
-
-}
-
-/* ───────── BODY TRANSPARENTE ───────── */
-
-body{
-
-    margin:0;
-
-    padding:20px;
-
-    background:transparent !important;
-
-    display:flex;
-
-    justify-content:center;
-
-    align-items:center;
-
-    min-height:100vh;
-
-    overflow:hidden;
-
-    font-family:'Be Vietnam',sans-serif;
-
-}
-
-/* ───────── WRAP ───────── */
-
-#extassisnetwork-wrap{
-
-    width:92%;
-
-    max-width:330px;
-
-    aspect-ratio:360/480;
-
-    position:relative;
-
-    overflow:hidden;
-
-    border-radius:26px;
-
-    background:transparent;
-
-    border:2px solid transparent;
-
-    animation:neonBorder 6s linear infinite;
-
-    box-shadow:
-
-    0 0 18px rgba(57,255,20,.45),
-
-    0 0 45px rgba(255,0,128,.18),
-
-    0 0 70px rgba(0,255,255,.12);
-
-}
-
-/* ───────── GLOW ───────── */
-
-.neon-glow{
-
-    position:absolute;
-
-    inset:-20px;
-
-    z-index:-1;
-
-    border-radius:30px;
-
-    background:linear-gradient(
-    45deg,
-    #39ff14,
-    #ffea00,
-    #ff0080,
-    #00ffff,
-    #39ff14
-    );
-
-    filter:blur(60px);
-
-    opacity:.35;
-
-    animation:rotateGlow 12s linear infinite;
-
-}
-
-/* ───────── PLAYER ───────── */
-
-#extassisnetwork{
-
-    width:100% !important;
-
-    height:100% !important;
-
-    overflow:hidden;
-
-}
-
-/* ───────── CREDITOS ───────── */
-
-.vg-credit{
-
-    position:absolute;
-
-    bottom:6px;
-
-    left:0;
-
-    width:100%;
-
-    text-align:center;
-
-    font-size:7px;
-
-    letter-spacing:1px;
-
-    color:#39ff14;
-
-    text-shadow:
-    0 0 8px rgba(57,255,20,.95);
-
-    z-index:999;
-
-    pointer-events:none;
-
-    opacity:.85;
-
-}
-
-/* ───────── BORDE NEON ───────── */
-
-@keyframes neonBorder{
-
-    0%{
-
-        border-color:#39ff14;
-
-        box-shadow:
-        0 0 18px #39ff14,
-        0 0 45px rgba(57,255,20,.35);
-
-    }
-
-    25%{
-
-        border-color:#ffea00;
-
-        box-shadow:
-        0 0 18px #ffea00,
-        0 0 45px rgba(255,234,0,.35);
-
-    }
-
-    50%{
-
-        border-color:#ff0080;
-
-        box-shadow:
-        0 0 18px #ff0080,
-        0 0 45px rgba(255,0,128,.35);
-
-    }
-
-    75%{
-
-        border-color:#00ffff;
-
-        box-shadow:
-        0 0 18px #00ffff,
-        0 0 45px rgba(0,255,255,.35);
-
-    }
-
-    100%{
-
-        border-color:#39ff14;
-
-        box-shadow:
-        0 0 18px #39ff14,
-        0 0 45px rgba(57,255,20,.35);
-
-    }
-
-}
-
-/* ───────── ROTACION ───────── */
-
-@keyframes rotateGlow{
-
-    from{
-
-        transform:rotate(0deg);
-
-    }
-
-    to{
-
-        transform:rotate(360deg);
-
-    }
-
-}
-
-/* ───────── RESPONSIVE ───────── */
-
-@media(max-width:480px){
-
-    body{
-
-        padding:16px;
-
-    }
-
-    #extassisnetwork-wrap{
-
-        width:88%;
-
-        max-width:320px;
-
-    }
-
-}
-
-</style>
+        function connectParticles() {
+            let opacityValue = 1;
+            for (let a = 0; a < particlesArray.length; a++) {
+                for (let b = a; b < particlesArray.length; b++) {
+                    let distance = ((particlesArray[a].x - particlesArray[b].x) * (particlesArray[a].x - particlesArray[b].x))
+                                 + ((particlesArray[a].y - particlesArray[b].y) * (particlesArray[a].y - particlesArray[b].y));
+                    if (distance < (canvas.width/7) * (canvas.height/7)) {
+                        opacityValue = 1 - (distance / 20000);
+                        ctx.strokeStyle = 'rgba(255, 94, 0,' + opacityValue * 0.3 + ')';
+                        ctx.lineWidth = 1;
+                        ctx.beginPath();
+                        ctx.moveTo(particlesArray[a].x, particlesArray[a].y);
+                        ctx.lineTo(particlesArray[b].x, particlesArray[b].y);
+                        ctx.stroke();
+                    }
+                }
+            }
+        }
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for (let i = 0; i < particlesArray.length; i++) {
+                particlesArray[i].update();
+                particlesArray[i].draw();
+            }
+            connectParticles();
+            requestAnimationFrame(animateParticles);
+        }
+
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            initParticles();
+        });
+
+        initParticles();
+        animateParticles();
+
+        // --- LÓGICA EXISTENTE ---
+        function toggleP(header) {
+            const content = header.nextElementSibling;
+            const icon = header.querySelector('i');
+            const isOpen = content.classList.contains('open');
+            
+            document.querySelectorAll('.p-content').forEach(c => { c.classList.remove('open'); c.style.maxHeight = null; });
+            document.querySelectorAll('.p-header i').forEach(i => i.style.transform = 'rotate(0deg)');
+            
+            if (!isOpen) {
+                content.classList.add('open');
+                content.style.maxHeight = content.scrollHeight + "px";
+                icon.style.transform = 'rotate(90deg)';
+            }
+        }
+
+        const player = document.getElementById('radioPlayer');
+        const playBtn = document.querySelector('.radio-btn');
+        const icon = document.getElementById('playIcon');
+        const bars = document.querySelectorAll('.eq-bar');
+        let isPlaying = false;
+
+        function toggleRadio() {
+            if (isPlaying) {
+                player.pause();
+                icon.className = 'fas fa-play';
+                bars.forEach(b => b.style.animationPlayState = 'paused');
+            } else {
+                player.play().catch(e => console.log("Autoplay bloqueado"));
+                icon.className = 'fas fa-pause';
+                bars.forEach(b => b.style.animationPlayState = 'running');
+            }
+            isPlaying = !isPlaying;
+        }
+        bars.forEach(b => b.style.animationPlayState = 'paused');
+    </script>
+</body>
+</html>
