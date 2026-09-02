@@ -625,6 +625,8 @@
 
     <script>
         // --- FONDO ANIMADO DE RED NEURONAL ---
+        (function() {
+        try {
         const canvas = document.getElementById('neural-canvas');
         const ctx = canvas.getContext('2d');
         let particlesArray;
@@ -699,6 +701,10 @@
 
         initParticles();
         animateParticles();
+        } catch (err) {
+            console.error('Fondo animado no disponible:', err);
+        }
+        })();
 
         // --- SLIDER: duplica las tarjetas para que el loop automático sea continuo, sin salto ---
         const sliderTrack = document.getElementById('sliderTrack');
@@ -706,7 +712,12 @@
 
         // --- SLIDER: autoscroll sutil que se pausa cuando el usuario interactúa ---
         const sliderSection = document.querySelector('.slider-section');
-        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        let prefersReducedMotion = false;
+        try {
+            prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        } catch (err) {
+            prefersReducedMotion = false;
+        }
 
         const AUTO_SCROLL_SPEED = 0.45; // px por frame, movimiento sutil
         const RESUME_DELAY = 2500; // ms de espera tras soltar antes de retomar el auto-movimiento
@@ -751,10 +762,12 @@
         });
         window.addEventListener('mousemove', (e) => {
             if (!isDragging) return;
-            e.preventDefault();
             const delta = e.pageX - dragStartX;
-            if (Math.abs(delta) > 3) dragMoved = true;
-            sliderSection.scrollLeft = dragStartScrollLeft - delta;
+            if (Math.abs(delta) > 8) {
+                dragMoved = true;
+                e.preventDefault();
+                sliderSection.scrollLeft = dragStartScrollLeft - delta;
+            }
         });
         window.addEventListener('mouseup', () => {
             if (!isDragging) return;
@@ -810,14 +823,14 @@
 
             overlay.classList.add('open');
             document.body.style.overflow = 'hidden';
-            pauseAutoScroll(); // pausa el auto-movimiento del slider mientras el modal está abierto
+            try { pauseAutoScroll(); } catch (err) { /* no crítico */ }
         }
 
         function closeVideoModal() {
             document.getElementById('videoModalOverlay').classList.remove('open');
             document.getElementById('videoModalEmbed').innerHTML = ''; // detiene el video al cerrar
             document.body.style.overflow = '';
-            scheduleResume(); // retoma el auto-movimiento del slider tras cerrar
+            try { scheduleResume(); } catch (err) { /* no crítico */ }
         }
 
         function closeVideoModalOnOverlay(e) {
