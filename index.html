@@ -149,6 +149,38 @@
         .slide-info p { font-size: 0.74rem; color: var(--text-muted); }
         .slide-price { font-size: 0.82rem; color: var(--accent); font-weight: 700; font-family: var(--font-display); margin-top: 4px; }
 
+        /* --- MODAL DE VIDEO (TikTok) --- */
+        .video-modal-overlay {
+            position: fixed; inset: 0; background: rgba(6, 6, 8, 0.88);
+            backdrop-filter: blur(8px); display: none; align-items: center; justify-content: center;
+            z-index: 2000; padding: 24px 16px;
+        }
+        .video-modal-overlay.open { display: flex; }
+        .video-modal {
+            background: var(--bg-card-solid); border: 1px solid var(--line); border-radius: 16px;
+            width: 100%; max-width: 400px; max-height: 88vh; overflow-y: auto;
+            position: relative; display: flex; flex-direction: column;
+        }
+        .video-modal-close {
+            position: absolute; top: 12px; right: 12px; z-index: 2;
+            width: 34px; height: 34px; border-radius: 50%;
+            background: rgba(10, 11, 14, 0.75); border: 1px solid var(--line); color: var(--text-main);
+            cursor: pointer; display: flex; align-items: center; justify-content: center;
+            font-size: 1rem; transition: background 0.25s, color 0.25s;
+        }
+        .video-modal-close:hover { background: var(--accent); color: #0a0b0e; }
+        .video-modal-embed {
+            width: 100%; min-height: 240px; background: #000;
+            display: flex; align-items: center; justify-content: center;
+            border-radius: 16px 16px 0 0; overflow: hidden;
+        }
+        .video-modal-embed iframe { width: 100% !important; border: none; }
+        .video-modal-embed blockquote.tiktok-embed { margin: 0 !important; width: 100% !important; min-width: 100% !important; }
+        .video-modal-loading { color: var(--text-muted); font-size: 0.85rem; padding: 60px 20px; text-align: center; }
+        .video-modal-desc { padding: 20px 22px 26px; }
+        .video-modal-desc h3 { font-family: var(--font-display); font-size: 1.05rem; margin-bottom: 10px; color: var(--text-main); }
+        .video-modal-desc p { color: var(--text-muted); font-size: 0.9rem; line-height: 1.7; white-space: pre-line; }
+
         /* --- TÍTULOS DE SECCIÓN --- */
         .section-title {
             font-family: var(--font-display);
@@ -361,38 +393,71 @@
     <h2 class="section-title" id="slider"><span>Muestras destacadas</span></h2>
     <div class="slider-section">
         <div class="slider-track" id="sliderTrack">
-            <div class="slide-card">
+            <div class="slide-card" onclick="openVideoModal(this)"
+                 data-tiktok-url="https://www.tiktok.com/@virtualgraphic.pa/video/7680263134673718546"
+                 data-title="Branding corporativo"
+                 data-full-desc="Diseño de identidad visual">
                 <div class="slide-img-wrap"><img src="https://loremflickr.com/420/420/graphic-design,branding" class="slide-img" alt="Branding Corporativo"></div>
                 <div class="slide-info"><h3>Branding corporativo</h3><p>Diseño de identidad visual</p><span class="slide-price">Desde $50</span></div>
             </div>
-            <div class="slide-card">
+            <div class="slide-card" onclick="openVideoModal(this)"
+                 data-tiktok-url="https://www.tiktok.com/@virtualgraphic.pa/video/7680263134673718546"
+                 data-title="Motion graphics"
+                 data-full-desc="Edición profesional 4K">
                 <div class="slide-img-wrap"><img src="https://loremflickr.com/420/420/video-editing,cinema" class="slide-img" alt="Motion Graphics"></div>
                 <div class="slide-info"><h3>Motion graphics</h3><p>Edición profesional 4K</p><span class="slide-price">Desde $80</span></div>
             </div>
-            <div class="slide-card">
+            <div class="slide-card" onclick="openVideoModal(this)"
+                 data-tiktok-url="https://www.tiktok.com/@virtualgraphic.pa/video/7680263134673718546"
+                 data-title="Masterización"
+                 data-full-desc="Producción de audio pro">
                 <div class="slide-img-wrap"><img src="https://loremflickr.com/420/420/recording-studio,music" class="slide-img" alt="Masterización de Audio"></div>
                 <div class="slide-info"><h3>Masterización</h3><p>Producción de audio pro</p><span class="slide-price">Desde $35</span></div>
             </div>
-            <div class="slide-card">
+            <div class="slide-card" onclick="openVideoModal(this)"
+                 data-tiktok-url="https://www.tiktok.com/@virtualgraphic.pa/video/7680263134673718546"
+                 data-title="Arte generativo"
+                 data-full-desc="Prompts &amp; inteligencia artificial">
                 <div class="slide-img-wrap"><img src="https://loremflickr.com/420/420/artificial-intelligence,technology" class="slide-img" alt="Arte Generativo IA"></div>
                 <div class="slide-info"><h3>Arte generativo</h3><p>Prompts & inteligencia artificial</p><span class="slide-price">Desde $40</span></div>
             </div>
-            <div class="slide-card">
+            <div class="slide-card" onclick="openVideoModal(this)"
+                 data-tiktok-url="https://www.tiktok.com/@virtualgraphic.pa/video/7680263134673718546"
+                 data-title="Social media"
+                 data-full-desc="Contenido para redes">
                 <div class="slide-img-wrap"><img src="https://loremflickr.com/420/420/social-media,smartphone" class="slide-img" alt="Social Media"></div>
                 <div class="slide-info"><h3>Social media</h3><p>Contenido para redes</p><span class="slide-price">Desde $120/mes</span></div>
             </div>
-            <div class="slide-card">
+            <div class="slide-card" onclick="openVideoModal(this)"
+                 data-tiktok-url="https://www.tiktok.com/@virtualgraphic.pa/video/7680263134673718546"
+                 data-title="Diseño de logos"
+                 data-full-desc="Identidad de marca">
                 <div class="slide-img-wrap"><img src="https://loremflickr.com/420/420/logo-design,branding" class="slide-img" alt="Diseño de Logos"></div>
                 <div class="slide-info"><h3>Diseño de logos</h3><p>Identidad de marca</p><span class="slide-price">Desde $50</span></div>
             </div>
-            <div class="slide-card">
+            <div class="slide-card" onclick="openVideoModal(this)"
+                 data-tiktok-url="https://www.tiktok.com/@virtualgraphic.pa/video/7680263134673718546"
+                 data-title="Flyers promocionales"
+                 data-full-desc="Arte para eventos">
                 <div class="slide-img-wrap"><img src="https://loremflickr.com/420/420/poster-design,print" class="slide-img" alt="Flyers Promocionales"></div>
                 <div class="slide-info"><h3>Flyers promocionales</h3><p>Arte para eventos</p><span class="slide-price">Desde $20</span></div>
             </div>
-            <div class="slide-card">
+            <div class="slide-card" onclick="openVideoModal(this)"
+                 data-tiktok-url="https://www.tiktok.com/@virtualgraphic.pa/video/7680263134673718546"
+                 data-title="Animación 3D"
+                 data-full-desc="Renders y modelado">
                 <div class="slide-img-wrap"><img src="https://loremflickr.com/420/420/3d-render,cgi" class="slide-img" alt="Animación 3D"></div>
                 <div class="slide-info"><h3>Animación 3D</h3><p>Renders y modelado</p><span class="slide-price">Desde $90</span></div>
             </div>
+        </div>
+    </div>
+
+    <!-- MODAL DE VIDEO (TikTok) -->
+    <div class="video-modal-overlay" id="videoModalOverlay" onclick="closeVideoModalOnOverlay(event)">
+        <div class="video-modal">
+            <button class="video-modal-close" onclick="closeVideoModal()"><i class="fas fa-times"></i></button>
+            <div class="video-modal-embed" id="videoModalEmbed"></div>
+            <div class="video-modal-desc" id="videoModalDesc"></div>
         </div>
     </div>
 
@@ -705,6 +770,60 @@
             pauseAutoScroll();
             scheduleResume();
         }, { passive: true });
+
+        // --- MODAL DE VIDEO (TikTok) ---
+        function openVideoModal(card) {
+            const url = card.getAttribute('data-tiktok-url');
+            const title = card.getAttribute('data-title') || '';
+            const fullDesc = card.getAttribute('data-full-desc') || '';
+
+            const overlay = document.getElementById('videoModalOverlay');
+            const embedContainer = document.getElementById('videoModalEmbed');
+            const descContainer = document.getElementById('videoModalDesc');
+
+            embedContainer.innerHTML = '<div class="video-modal-loading">Cargando video...</div>';
+            descContainer.innerHTML = `<h3>${title}</h3><p>${fullDesc}</p>`;
+
+            overlay.classList.add('open');
+            document.body.style.overflow = 'hidden';
+            pauseAutoScroll(); // pausa el auto-movimiento del slider mientras el modal está abierto
+
+            // pequeño delay para asegurar que el contenedor ya está visible antes de insertar el embed
+            setTimeout(() => {
+                embedContainer.innerHTML =
+                    `<blockquote class="tiktok-embed" cite="${url}" style="max-width:100%;min-width:100%;">
+                        <section></section>
+                    </blockquote>`;
+                loadTikTokScript();
+            }, 50);
+        }
+
+        function loadTikTokScript() {
+            // TikTok escanea el DOM en busca de blockquotes .tiktok-embed cuando su script carga;
+            // reinsertar el script fuerza un nuevo escaneo para detectar el embed recién agregado.
+            const oldScript = document.getElementById('tiktokEmbedScript');
+            if (oldScript) oldScript.remove();
+            const script = document.createElement('script');
+            script.id = 'tiktokEmbedScript';
+            script.async = true;
+            script.src = 'https://www.tiktok.com/embed.js';
+            document.body.appendChild(script);
+        }
+
+        function closeVideoModal() {
+            document.getElementById('videoModalOverlay').classList.remove('open');
+            document.getElementById('videoModalEmbed').innerHTML = '';
+            document.body.style.overflow = '';
+            scheduleResume(); // retoma el auto-movimiento del slider tras cerrar
+        }
+
+        function closeVideoModalOnOverlay(e) {
+            if (e.target.id === 'videoModalOverlay') closeVideoModal();
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeVideoModal();
+        });
 
         // --- ACORDEÓN DE PORTAFOLIO ---
         function toggleP(header) {
