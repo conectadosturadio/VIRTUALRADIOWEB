@@ -755,7 +755,6 @@
         sliderSection.addEventListener('mousedown', (e) => {
             isDragging = true;
             dragMoved = false;
-            sliderSection.classList.add('dragging');
             pauseAutoScroll();
             dragStartX = e.pageX;
             dragStartScrollLeft = sliderSection.scrollLeft;
@@ -764,6 +763,7 @@
             if (!isDragging) return;
             const delta = e.pageX - dragStartX;
             if (Math.abs(delta) > 8) {
+                if (!dragMoved) sliderSection.classList.add('dragging'); // solo bloquea clics si es un arrastre real
                 dragMoved = true;
                 e.preventDefault();
                 sliderSection.scrollLeft = dragStartScrollLeft - delta;
