@@ -139,8 +139,16 @@
         .slide-card:hover { transform: translateY(-4px); border-color: var(--accent); }
 
         .slide-video-wrap { height: 62%; overflow: hidden; position: relative; background: #000; }
-        .slide-video-wrap iframe { width: 100%; height: 100%; border: none; pointer-events: none; display: block; }
+        .slide-video-wrap video { width: 100%; height: 100%; object-fit: cover; display: block; }
         .slide-video-overlay { position: absolute; inset: 0; z-index: 2; cursor: pointer; }
+        .slide-video-overlay::after {
+            content: '\f04b'; font-family: 'Font Awesome 6 Free'; font-weight: 900;
+            position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+            width: 46px; height: 46px; border-radius: 50%;
+            background: rgba(10, 11, 14, 0.55); color: #fff;
+            display: flex; align-items: center; justify-content: center; font-size: 1rem;
+            opacity: 0.9; pointer-events: none;
+        }
 
         .slide-info {
             flex: 1; padding: 12px 14px; display: flex; flex-direction: column; justify-content: center; gap: 3px;
@@ -174,8 +182,7 @@
             display: flex; align-items: center; justify-content: center;
             border-radius: 16px 16px 0 0; overflow: hidden;
         }
-        .video-modal-embed iframe { width: 100% !important; border: none; }
-        .video-modal-embed blockquote.tiktok-embed { margin: 0 !important; width: 100% !important; min-width: 100% !important; }
+        .video-modal-embed iframe, .video-modal-embed video { width: 100% !important; border: none; }
         .video-modal-loading { color: var(--text-muted); font-size: 0.85rem; padding: 60px 20px; text-align: center; }
         .video-modal-desc { padding: 20px 22px 26px; }
         .video-modal-desc h3 { font-family: var(--font-display); font-size: 1.05rem; margin-bottom: 10px; color: var(--text-main); }
@@ -394,59 +401,59 @@
     <div class="slider-section">
         <div class="slider-track" id="sliderTrack">
             <div class="slide-card" onclick="openVideoModal(this)"
-                 data-tiktok-url="https://www.tiktok.com/@virtualgraphic.pa/video/7680263134673718546"
+                 data-video-url="https://raw.githubusercontent.com/conectadosturadio/1CAMALEONVIDEO/refs/heads/main/Animated_chameleon_video_prompt_202608311254.mp4"
                  data-title="Branding corporativo"
                  data-full-desc="Diseño de identidad visual">
-                <div class="slide-video-wrap"><iframe class="slide-video-iframe" data-src="" loading="lazy" allow="encrypted-media" allowfullscreen></iframe><div class="slide-video-overlay" onclick="openVideoModal(this.closest('.slide-card'))"></div></div>
+                <div class="slide-video-wrap"><video class="slide-video-el" muted loop playsinline preload="metadata"></video><div class="slide-video-overlay" onclick="openVideoModal(this.closest('.slide-card'))"></div></div>
                 <div class="slide-info"><h3>Branding corporativo</h3><p>Diseño de identidad visual</p><span class="slide-price">Desde $50</span></div>
             </div>
             <div class="slide-card" onclick="openVideoModal(this)"
-                 data-tiktok-url="https://www.tiktok.com/@virtualgraphic.pa/video/7680263134673718546"
+                 data-video-url="https://raw.githubusercontent.com/conectadosturadio/1CAMALEONVIDEO/refs/heads/main/Animated_chameleon_video_prompt_202608311254.mp4"
                  data-title="Motion graphics"
                  data-full-desc="Edición profesional 4K">
-                <div class="slide-video-wrap"><iframe class="slide-video-iframe" data-src="" loading="lazy" allow="encrypted-media" allowfullscreen></iframe><div class="slide-video-overlay" onclick="openVideoModal(this.closest('.slide-card'))"></div></div>
+                <div class="slide-video-wrap"><video class="slide-video-el" muted loop playsinline preload="metadata"></video><div class="slide-video-overlay" onclick="openVideoModal(this.closest('.slide-card'))"></div></div>
                 <div class="slide-info"><h3>Motion graphics</h3><p>Edición profesional 4K</p><span class="slide-price">Desde $80</span></div>
             </div>
             <div class="slide-card" onclick="openVideoModal(this)"
-                 data-tiktok-url="https://www.tiktok.com/@virtualgraphic.pa/video/7680263134673718546"
+                 data-video-url="https://raw.githubusercontent.com/conectadosturadio/1CAMALEONVIDEO/refs/heads/main/Animated_chameleon_video_prompt_202608311254.mp4"
                  data-title="Masterización"
                  data-full-desc="Producción de audio pro">
-                <div class="slide-video-wrap"><iframe class="slide-video-iframe" data-src="" loading="lazy" allow="encrypted-media" allowfullscreen></iframe><div class="slide-video-overlay" onclick="openVideoModal(this.closest('.slide-card'))"></div></div>
+                <div class="slide-video-wrap"><video class="slide-video-el" muted loop playsinline preload="metadata"></video><div class="slide-video-overlay" onclick="openVideoModal(this.closest('.slide-card'))"></div></div>
                 <div class="slide-info"><h3>Masterización</h3><p>Producción de audio pro</p><span class="slide-price">Desde $35</span></div>
             </div>
             <div class="slide-card" onclick="openVideoModal(this)"
-                 data-tiktok-url="https://www.tiktok.com/@virtualgraphic.pa/video/7680263134673718546"
+                 data-video-url="https://raw.githubusercontent.com/conectadosturadio/1CAMALEONVIDEO/refs/heads/main/Animated_chameleon_video_prompt_202608311254.mp4"
                  data-title="Arte generativo"
                  data-full-desc="Prompts &amp; inteligencia artificial">
-                <div class="slide-video-wrap"><iframe class="slide-video-iframe" data-src="" loading="lazy" allow="encrypted-media" allowfullscreen></iframe><div class="slide-video-overlay" onclick="openVideoModal(this.closest('.slide-card'))"></div></div>
+                <div class="slide-video-wrap"><video class="slide-video-el" muted loop playsinline preload="metadata"></video><div class="slide-video-overlay" onclick="openVideoModal(this.closest('.slide-card'))"></div></div>
                 <div class="slide-info"><h3>Arte generativo</h3><p>Prompts & inteligencia artificial</p><span class="slide-price">Desde $40</span></div>
             </div>
             <div class="slide-card" onclick="openVideoModal(this)"
-                 data-tiktok-url="https://www.tiktok.com/@virtualgraphic.pa/video/7680263134673718546"
+                 data-video-url="https://raw.githubusercontent.com/conectadosturadio/1CAMALEONVIDEO/refs/heads/main/Animated_chameleon_video_prompt_202608311254.mp4"
                  data-title="Social media"
                  data-full-desc="Contenido para redes">
-                <div class="slide-video-wrap"><iframe class="slide-video-iframe" data-src="" loading="lazy" allow="encrypted-media" allowfullscreen></iframe><div class="slide-video-overlay" onclick="openVideoModal(this.closest('.slide-card'))"></div></div>
+                <div class="slide-video-wrap"><video class="slide-video-el" muted loop playsinline preload="metadata"></video><div class="slide-video-overlay" onclick="openVideoModal(this.closest('.slide-card'))"></div></div>
                 <div class="slide-info"><h3>Social media</h3><p>Contenido para redes</p><span class="slide-price">Desde $120/mes</span></div>
             </div>
             <div class="slide-card" onclick="openVideoModal(this)"
-                 data-tiktok-url="https://www.tiktok.com/@virtualgraphic.pa/video/7680263134673718546"
+                 data-video-url="https://raw.githubusercontent.com/conectadosturadio/1CAMALEONVIDEO/refs/heads/main/Animated_chameleon_video_prompt_202608311254.mp4"
                  data-title="Diseño de logos"
                  data-full-desc="Identidad de marca">
-                <div class="slide-video-wrap"><iframe class="slide-video-iframe" data-src="" loading="lazy" allow="encrypted-media" allowfullscreen></iframe><div class="slide-video-overlay" onclick="openVideoModal(this.closest('.slide-card'))"></div></div>
+                <div class="slide-video-wrap"><video class="slide-video-el" muted loop playsinline preload="metadata"></video><div class="slide-video-overlay" onclick="openVideoModal(this.closest('.slide-card'))"></div></div>
                 <div class="slide-info"><h3>Diseño de logos</h3><p>Identidad de marca</p><span class="slide-price">Desde $50</span></div>
             </div>
             <div class="slide-card" onclick="openVideoModal(this)"
-                 data-tiktok-url="https://www.tiktok.com/@virtualgraphic.pa/video/7680263134673718546"
+                 data-video-url="https://raw.githubusercontent.com/conectadosturadio/1CAMALEONVIDEO/refs/heads/main/Animated_chameleon_video_prompt_202608311254.mp4"
                  data-title="Flyers promocionales"
                  data-full-desc="Arte para eventos">
-                <div class="slide-video-wrap"><iframe class="slide-video-iframe" data-src="" loading="lazy" allow="encrypted-media" allowfullscreen></iframe><div class="slide-video-overlay" onclick="openVideoModal(this.closest('.slide-card'))"></div></div>
+                <div class="slide-video-wrap"><video class="slide-video-el" muted loop playsinline preload="metadata"></video><div class="slide-video-overlay" onclick="openVideoModal(this.closest('.slide-card'))"></div></div>
                 <div class="slide-info"><h3>Flyers promocionales</h3><p>Arte para eventos</p><span class="slide-price">Desde $20</span></div>
             </div>
             <div class="slide-card" onclick="openVideoModal(this)"
-                 data-tiktok-url="https://www.tiktok.com/@virtualgraphic.pa/video/7680263134673718546"
+                 data-video-url="https://raw.githubusercontent.com/conectadosturadio/1CAMALEONVIDEO/refs/heads/main/Animated_chameleon_video_prompt_202608311254.mp4"
                  data-title="Animación 3D"
                  data-full-desc="Renders y modelado">
-                <div class="slide-video-wrap"><iframe class="slide-video-iframe" data-src="" loading="lazy" allow="encrypted-media" allowfullscreen></iframe><div class="slide-video-overlay" onclick="openVideoModal(this.closest('.slide-card'))"></div></div>
+                <div class="slide-video-wrap"><video class="slide-video-el" muted loop playsinline preload="metadata"></video><div class="slide-video-overlay" onclick="openVideoModal(this.closest('.slide-card'))"></div></div>
                 <div class="slide-info"><h3>Animación 3D</h3><p>Renders y modelado</p><span class="slide-price">Desde $90</span></div>
             </div>
         </div>
@@ -771,28 +778,21 @@
             scheduleResume();
         }, { passive: true });
 
-        // --- VIDEOS DE TIKTOK: helper para sacar el ID del video desde el link ---
-        function extractTikTokId(url) {
-            if (!url) return null;
-            const match = url.match(/\/video\/(\d+)/);
-            return match ? match[1] : null;
-        }
-
-        // --- CARGA LOS PREVIEWS DE VIDEO EN CADA TARJETA DEL SLIDER ---
+        // --- CARGA LOS PREVIEWS DE VIDEO EN CADA TARJETA DEL SLIDER (mudos, en loop) ---
         document.querySelectorAll('.slide-card').forEach(card => {
-            const iframe = card.querySelector('.slide-video-iframe');
-            const videoId = extractTikTokId(card.getAttribute('data-tiktok-url'));
-            if (iframe && videoId) {
-                iframe.src = `https://www.tiktok.com/player/v1/${videoId}?autoplay=0&controls=0&progress_bar=0&play_button=0&volume_control=0&fullscreen_button=0&music_info=0&description=0&loop=1&rel=0`;
+            const video = card.querySelector('.slide-video-el');
+            const videoUrl = card.getAttribute('data-video-url');
+            if (video && videoUrl) {
+                video.src = videoUrl;
+                video.play().catch(() => { /* algunos navegadores requieren interacción antes de reproducir */ });
             }
         });
 
-        // --- MODAL DE VIDEO (TikTok) — mismo video, versión más grande ---
+        // --- MODAL DE VIDEO — mismo video, versión más grande con sonido ---
         function openVideoModal(card) {
-            const url = card.getAttribute('data-tiktok-url');
+            const videoUrl = card.getAttribute('data-video-url');
             const title = card.getAttribute('data-title') || '';
             const fullDesc = card.getAttribute('data-full-desc') || '';
-            const videoId = extractTikTokId(url);
 
             const overlay = document.getElementById('videoModalOverlay');
             const embedContainer = document.getElementById('videoModalEmbed');
@@ -800,13 +800,12 @@
 
             descContainer.innerHTML = `<h3>${title}</h3><p>${fullDesc}</p>`;
 
-            if (videoId) {
+            if (videoUrl) {
                 embedContainer.innerHTML =
-                    `<iframe src="https://www.tiktok.com/player/v1/${videoId}?autoplay=1&controls=1&progress_bar=1&play_button=1&volume_control=1&fullscreen_button=1&music_info=1&description=0&loop=1&rel=0"
-                        allow="autoplay; encrypted-media" allowfullscreen
-                        style="width:100%;height:100%;border:none;"></iframe>`;
+                    `<video src="${videoUrl}" controls autoplay playsinline
+                        style="width:100%;height:100%;max-height:70vh;object-fit:contain;background:#000;"></video>`;
             } else {
-                embedContainer.innerHTML = '<div class="video-modal-loading">Link de video no válido.</div>';
+                embedContainer.innerHTML = '<div class="video-modal-loading">Video no disponible.</div>';
             }
 
             overlay.classList.add('open');
